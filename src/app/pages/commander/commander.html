@@ -157,7 +157,12 @@
               </label>
               <label class="choix__option">
                 <input type="radio" formControlName="mode" value="livraison" />
-                <span>Livraison (jusqu’à {{ site.rayonLivraisonKm }}&nbsp;km)</span>
+                <span
+                  >Livraison (jusqu’à {{ site.rayonLivraisonKm }}&nbsp;km)
+                  <span class="choix__note"
+                    >(tarif à définir selon le total de la commande)</span
+                  ></span
+                >
               </label>
             </fieldset>
 

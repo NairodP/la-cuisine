@@ -225,6 +225,21 @@
     }
   }
 
+  // Sur iOS/Android, le champ date impose une largeur intrinsèque qui dépasse son conteneur.
+  input[type='date'] {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 3.1rem;
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: left;
+
+    &::-webkit-date-and-time-value {
+      min-width: 0;
+      text-align: left;
+    }
+  }
+
   textarea {
     resize: vertical;
   }
@@ -256,6 +271,11 @@
     gap: var(--space-2);
     font-weight: 400;
     cursor: pointer;
+  }
+
+  &__note {
+    color: color-mix(in srgb, var(--color-texte) 62%, transparent);
+    font-size: var(--text-sm);
   }
 }
 
