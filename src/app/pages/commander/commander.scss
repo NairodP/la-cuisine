@@ -1,5 +1,11 @@
 @use 'breakpoints' as *;
 
+// Évite que le fond du formulaire se confonde avec celui du pied de page, de même teinte.
+:host {
+  display: block;
+  padding-bottom: var(--space-8);
+}
+
 .commande {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22rem;
