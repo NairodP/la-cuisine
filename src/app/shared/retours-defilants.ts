@@ -6,7 +6,7 @@ import { RETOURS, type Retour } from '../core/retours';
 // Nombre minimal de cartes par copie de la liste, pour remplir l'écran même avec peu de retours.
 const CARTES_MINIMUM = 8;
 // Durée de défilement, en secondes, pour chaque carte.
-const SECONDES_PAR_CARTE = 6;
+const SECONDES_PAR_CARTE = 7;
 
 /**
  * Affiche les retours clients en défilement continu. La liste est dupliquée pour boucler sans
