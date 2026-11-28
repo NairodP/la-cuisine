@@ -1,0 +1,11 @@
+// Approche desktop-first : chaque mixin cible les écrans jusqu'à la largeur donnée.
+$bp-tablette: 1199px;
+$bp-mobile-large: 991px;
+$bp-mobile: 767px;
+$bp-mobile-petit: 479px;
+
+@mixin sous($largeur) {
+  @media (max-width: $largeur) {
+    @content;
+  }
+}

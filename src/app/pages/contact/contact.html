@@ -1,0 +1,54 @@
+<div class="conteneur page-entete" appReveal>
+  <p class="eyebrow">Contact</p>
+  <h1 class="titre-page">Demander un devis</h1>
+  <p class="page-entete__intro">
+    Vous avez une date, une envie, une idée en tête ? Écrivez-nous, nous revenons vers vous avec un
+    devis gratuit.
+  </p>
+</div>
+
+<section class="section">
+  <div class="conteneur duo duo--inverse">
+    <div class="duo__texte" appReveal>
+      <p class="eyebrow">Nous écrire</p>
+      <h2 class="titre-section">Choisissez votre canal</h2>
+      <p>
+        Pour un mariage, un séminaire ou tout autre événement, le plus simple est de nous joindre
+        directement.
+      </p>
+
+      <ul class="canaux" role="list">
+        <li class="canal" appReveal>
+          <h3 class="canal__titre">Message privé</h3>
+          <p class="canal__texte">
+            Sur Instagram,
+            <a href="{{ site.instagramUrl }}" target="_blank" rel="noopener"
+              >{{ site.instagramPseudo }}<span class="visually-hidden"> (nouvelle fenêtre)</span></a
+            >
+          </p>
+        </li>
+        <li class="canal" appReveal [delai]="100">
+          <h3 class="canal__titre">Par e-mail</h3>
+          <p class="canal__texte">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </p>
+        </li>
+        <li class="canal" appReveal [delai]="200">
+          <h3 class="canal__titre">Par téléphone</h3>
+          <p class="canal__texte">
+            <a href="tel:{{ site.telephoneLien }}">{{ site.telephoneAffiche }}</a>
+          </p>
+        </li>
+      </ul>
+
+      <p class="canaux__note">
+        <span class="badge">Devis gratuit</span>
+        Nous livrons jusqu’à {{ site.rayonLivraisonKm }}&nbsp;km autour de {{ site.ville }}.
+      </p>
+    </div>
+
+    <figure class="duo__visuel" appReveal [delai]="150">
+      <app-photo [nom]="photos.chocolat.nom" [alt]="photos.chocolat.alt" [prioritaire]="true" />
+    </figure>
+  </div>
+</section>

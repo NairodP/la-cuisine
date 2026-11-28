@@ -1,0 +1,109 @@
+<div class="conteneur page-entete" appReveal>
+  <p class="eyebrow">Prestations</p>
+  <h1 class="titre-page">Nos prestations</h1>
+  <p class="page-entete__intro">
+    Mariages, séminaires, événements et repas d’entreprise : des menus sur mesure et des formules
+    simples, selon votre besoin.
+  </p>
+</div>
+
+<section class="section">
+  <div class="conteneur duo">
+    <div class="duo__texte" appReveal>
+      <p class="eyebrow">Mariages</p>
+      <h2 class="titre-section">Un menu pensé pour votre journée</h2>
+      <p>
+        Un mariage, c’est une journée qu’on prépare pendant des mois. Nous construisons avec vous un
+        menu unique, en accord avec la date, le lieu et vos envies.
+      </p>
+    </div>
+
+    <figure class="duo__visuel" appReveal [delai]="150">
+      <app-photo [nom]="photos.canapes.nom" [alt]="photos.canapes.alt" [prioritaire]="true" />
+    </figure>
+  </div>
+</section>
+
+<section class="section section--teinte">
+  <div class="conteneur duo duo--inverse">
+    <div class="duo__texte" appReveal>
+      <p class="eyebrow">Séminaires et événements</p>
+      <h2 class="titre-section">Des buffets pour toute l’équipe</h2>
+      <p>
+        Nous dressons buffets et plateaux d’amuse-bouches, en intérieur comme en extérieur, pour vos
+        séminaires et vos réceptions d’entreprise.
+      </p>
+    </div>
+
+    <figure class="duo__visuel" appReveal [delai]="150">
+      <app-photo [nom]="photos.buffet.nom" [alt]="photos.buffet.alt" />
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="tarifs-entete" appReveal>
+      <p class="eyebrow">Formules et tarifs</p>
+      <h2 class="titre-section">Nos formules</h2>
+    </div>
+
+    <div class="formules">
+      <article class="formule" appReveal>
+        <h3 class="formule__titre">Formule repas</h3>
+        <p class="formule__cible">Pour 10 à 80 personnes</p>
+        <ul class="formule__lignes">
+          <li>
+            <span
+              ><span class="a-completer">E+P</span> ou <span class="a-completer">P+D</span></span
+            >
+            <strong>15&nbsp;€</strong>
+          </li>
+          <li>
+            <span><span class="a-completer">E+P+D</span></span>
+            <strong>19&nbsp;€</strong>
+          </li>
+        </ul>
+      </article>
+
+      <article class="formule" appReveal [delai]="150">
+        <h3 class="formule__titre">Buffets séminaires</h3>
+        <p class="formule__cible">Jusqu’à 200 personnes</p>
+        <ul class="formule__lignes">
+          <li>
+            <span>Plateau de 10 amuse-bouches</span>
+            <strong>18,50&nbsp;€</strong>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="tarifs-note" appReveal>
+      Nous livrons jusqu’à 45 km autour de Cheveuges. Nous établissons chaque devis gratuitement.
+    </p>
+  </div>
+</section>
+
+<section class="section section--teinte">
+  <div class="conteneur duo duo--inverse">
+    <div class="duo__texte" appReveal>
+      <p class="eyebrow">Repas d’entreprise</p>
+      <h2 class="titre-section">Un repas soigné, sans souci d’organisation</h2>
+      <p>
+        Une équipe qui se retrouve, une réunion qui s’achève autour d’une table : nous proposons des
+        repas simples à organiser et pensés pour votre rythme.
+      </p>
+    </div>
+
+    <figure class="duo__visuel" appReveal [delai]="150">
+      <app-photo [nom]="photos.bouchees.nom" [alt]="photos.bouchees.alt" />
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur appel" appReveal>
+    <h2 class="appel__titre">Parlons de votre prochain événement.</h2>
+    <a routerLink="/contact" class="bouton bouton--principal">Demander un devis</a>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+:root {
+  --color-creme: #fce4c0;
+  --color-abricot: #fcc084;
+  --color-sauge: #789c84;
+  --color-menthe: #78c0b4;
+  --color-sable: #cca884;
+  --color-noir: #000000;
+  --color-encre: #1f1a17;
+  --color-papier: #fff8ec;
+
+  --color-fond: var(--color-papier);
+  --color-texte: var(--color-encre);
+  --color-accent: var(--color-sauge);
+  --color-accent-chaud: var(--color-abricot);
+
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope Variable', Manrope, system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.6rem;
+  --text-2xl: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+  --text-hero: clamp(3.4rem, 2rem + 6vw, 8.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --container-max: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --radius-petale: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  --radius-md: 1rem;
+  --radius-pill: 999px;
+
+  --shadow-doux: 0 18px 40px -22px rgb(31 26 23 / 0.35);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duree-court: 200ms;
+  --duree-moyen: 600ms;
+}

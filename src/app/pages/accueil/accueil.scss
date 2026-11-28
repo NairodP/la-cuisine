@@ -1,0 +1,103 @@
+@use 'breakpoints' as *;
+
+.accueil {
+  padding-block: clamp(var(--space-12), 6vw, var(--space-24));
+
+  &__grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(var(--space-8), 5vw, var(--space-16));
+    align-items: center;
+
+    @include sous($bp-mobile-large) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__titre {
+    font-size: var(--text-hero);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  &__intro {
+    max-width: 44ch;
+    margin-top: var(--space-6);
+    font-size: var(--text-lg);
+    color: color-mix(in srgb, var(--color-texte) 80%, transparent);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  // Cadre décalé derrière la photo, pour une mise en page plus éditoriale.
+  &__visuel {
+    position: relative;
+    margin: 0;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 7% -6% -6% 7%;
+      z-index: -1;
+      border-radius: var(--radius-petale);
+      background: var(--color-abricot);
+    }
+
+    app-photo {
+      border-radius: var(--radius-petale);
+      box-shadow: var(--shadow-doux);
+    }
+  }
+
+  &__entete {
+    max-width: 60ch;
+    margin-bottom: var(--space-12);
+  }
+}
+
+.atouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include sous($bp-tablette) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include sous($bp-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.atout {
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--color-papier);
+
+  &__numero {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-style: italic;
+    color: var(--color-sauge);
+  }
+
+  &__titre {
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xl);
+  }
+
+  p {
+    color: color-mix(in srgb, var(--color-texte) 80%, transparent);
+  }
+}

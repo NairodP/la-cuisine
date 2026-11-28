@@ -1,0 +1,183 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.entete {
+  position: relative;
+  background: color-mix(in srgb, var(--color-papier) 90%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--duree-moyen) var(--ease-out),
+    box-shadow var(--duree-moyen) var(--ease-out);
+
+  &--defile {
+    border-color: color-mix(in srgb, var(--color-texte) 12%, transparent);
+    box-shadow: var(--shadow-doux);
+  }
+
+  &__ligne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    min-height: 88px;
+  }
+
+  &__marque {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+  }
+
+  &__logo {
+    width: 56px;
+    height: 56px;
+    transition: transform var(--duree-moyen) var(--ease-out);
+
+    .entete__marque:hover & {
+      transform: rotate(-8deg) scale(1.05);
+    }
+  }
+
+  &__nom {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  &__liste {
+    display: flex;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__lien {
+    position: relative;
+    padding-block: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -2px 0;
+      height: 2px;
+      background: var(--color-sauge);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duree-moyen) var(--ease-out);
+    }
+
+    &:hover::after,
+    &--actif::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &__bouton {
+    display: none;
+  }
+}
+
+@include sous($bp-mobile-large) {
+  .entete {
+    &__bouton {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1.5px solid var(--color-texte);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    &__trait {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform var(--duree-moyen) var(--ease-out);
+    }
+
+    &__bouton[aria-expanded='true'] .entete__trait--haut {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+
+    &__bouton[aria-expanded='true'] .entete__trait--bas {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+
+    &__nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-8);
+      padding: var(--space-8) var(--gutter) var(--space-12);
+      background: var(--color-papier);
+      box-shadow: var(--shadow-doux);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      transition:
+        opacity var(--duree-moyen) var(--ease-out),
+        transform var(--duree-moyen) var(--ease-out),
+        visibility var(--duree-moyen);
+
+      &--ouvert {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+    }
+
+    &__liste {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    &__lien {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 500;
+    }
+  }
+}
+
+@include sous($bp-mobile-petit) {
+  .entete {
+    &__nom {
+      font-size: 1.4rem;
+    }
+
+    &__logo {
+      width: 46px;
+      height: 46px;
+    }
+  }
+}

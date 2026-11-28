@@ -1,0 +1,86 @@
+<div class="conteneur accueil">
+  <div class="accueil__grille">
+    <div class="accueil__texte">
+      <p class="eyebrow" appReveal>Traiteur à {{ site.ville }}, dans les {{ site.departement }}</p>
+      <h1 class="accueil__titre" [appTypewriter]="site.nom">LA Cuisine</h1>
+      <p class="accueil__intro" appReveal [delai]="250">
+        Cuisiniers depuis plus de dix ans, nous préparons des repas faits maison pour vos mariages,
+        vos séminaires et vos repas d’entreprise.
+      </p>
+      <div class="accueil__actions" appReveal [delai]="400">
+        <a routerLink="/contact" class="bouton bouton--principal">Demander un devis</a>
+        <a routerLink="/prestations" class="bouton">Nos prestations</a>
+      </div>
+    </div>
+
+    <figure class="accueil__visuel" appReveal [delai]="200">
+      <app-photo
+        [nom]="photos.accueil.nom"
+        [alt]="photos.accueil.alt"
+        tailles="(max-width: 991px) 100vw, 45vw"
+        [prioritaire]="true"
+      />
+    </figure>
+  </div>
+</div>
+
+<section class="section section--teinte" aria-labelledby="pourquoi-titre">
+  <div class="conteneur">
+    <div class="accueil__entete" appReveal>
+      <p class="eyebrow">Nos engagements</p>
+      <h2 id="pourquoi-titre" class="titre-section">Pourquoi nous choisir ?</h2>
+    </div>
+
+    <ul class="atouts">
+      <li class="atout" appReveal>
+        <span class="atout__numero">01</span>
+        <h3 class="atout__titre">Cuisine faite maison</h3>
+        <p>Nous préparons chaque plat à quatre mains, avec amour et exigence.</p>
+      </li>
+      <li class="atout" appReveal [delai]="120">
+        <span class="atout__numero">02</span>
+        <h3 class="atout__titre">Produits de saison</h3>
+        <p>
+          Nous sélectionnons des produits de qualité chez des producteurs et artisans engagés pour
+          les Ardennes.
+        </p>
+      </li>
+      <li class="atout" appReveal [delai]="240">
+        <span class="atout__numero">03</span>
+        <h3 class="atout__titre">Menus sur mesure</h3>
+        <p>Nous imaginons chaque menu de mariage en accord avec la date et vos envies.</p>
+      </li>
+      <li class="atout" appReveal [delai]="360">
+        <span class="atout__numero">04</span>
+        <h3 class="atout__titre">Livraison locale</h3>
+        <p>Nous livrons jusqu’à {{ site.rayonLivraisonKm }} km autour de {{ site.ville }}.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur duo duo--inverse">
+    <div class="duo__texte" appReveal>
+      <p class="eyebrow">Apéritifs et buffets</p>
+      <h2 class="titre-section">Des bouchées qui ouvrent l’appétit</h2>
+      <p>
+        Nous dressons avec soin canapés, amuse-bouches et buffets pour vos réceptions, de l’apéritif
+        au dessert.
+      </p>
+    </div>
+
+    <figure class="duo__visuel" appReveal [delai]="150">
+      <app-photo [nom]="photos.canapes.nom" [alt]="photos.canapes.alt" />
+    </figure>
+  </div>
+</section>
+
+<app-retours-defilants />
+
+<section class="section">
+  <div class="conteneur appel" appReveal>
+    <h2 class="appel__titre">Un mariage, un séminaire, un repas d’équipe ?</h2>
+    <a routerLink="/contact" class="bouton bouton--principal">Demander un devis</a>
+  </div>
+</section>

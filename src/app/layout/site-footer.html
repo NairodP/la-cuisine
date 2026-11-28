@@ -1,0 +1,52 @@
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    <div class="pied__bloc">
+      <img
+        src="images/logo-la-cuisine-112.webp"
+        alt=""
+        width="112"
+        height="112"
+        loading="lazy"
+        class="pied__logo"
+      />
+      <p class="pied__accroche">
+        Traiteur à {{ site.ville }}, dans les {{ site.departement }}. Cuisine faite maison, produits
+        locaux et de saison.
+      </p>
+    </div>
+
+    <nav class="pied__bloc" aria-labelledby="pied-navigation">
+      <h2 id="pied-navigation" class="pied__titre">Navigation</h2>
+      <ul class="pied__liste">
+        <li><a routerLink="/">Accueil</a></li>
+        <li><a routerLink="/qui-sommes-nous">Qui sommes-nous</a></li>
+        <li><a routerLink="/prestations">Prestations</a></li>
+        <li><a routerLink="/galerie">Galerie</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="pied__bloc">
+      <h2 class="pied__titre">Contact</h2>
+      <ul class="pied__liste">
+        <li>
+          <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+        </li>
+        <li>
+          <a [href]="'tel:' + site.telephoneLien">{{ site.telephoneAffiche }}</a>
+        </li>
+        <li>
+          <a [href]="site.instagramUrl" target="_blank" rel="noopener">
+            Instagram {{ site.instagramPseudo }}
+            <span class="visually-hidden">(nouvelle fenêtre)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="conteneur pied__bas">
+    <p>© {{ annee }} {{ site.nom }}. Tous droits réservés.</p>
+    <a routerLink="/mentions-legales">Mentions légales</a>
+  </div>
+</footer>

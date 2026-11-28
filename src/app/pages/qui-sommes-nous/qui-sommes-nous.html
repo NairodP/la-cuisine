@@ -1,0 +1,49 @@
+<div class="conteneur page-entete" appReveal>
+  <p class="eyebrow">Qui sommes-nous</p>
+  <h1 class="titre-page">Léa et Arnaud</h1>
+  <p class="page-entete__intro">
+    Cuisiniers depuis plus de dix ans, nous faisons de chaque repas un moment à part, à Cheveuges et
+    dans les Ardennes.
+  </p>
+</div>
+
+<section class="section">
+  <div class="conteneur duo">
+    <div class="duo__texte" appReveal>
+      <p class="eyebrow">Notre histoire</p>
+      <h2 class="titre-section">Cuisiniers de cœur et de métier</h2>
+      <p>
+        C’est notre cœur de métier, notre passion première, notre façon de vivre. Ici, nous
+        préparons chaque plat à quatre mains, avec amour et exigence.
+      </p>
+      <p>
+        Nous travaillons des produits de qualité, sélectionnés chez des producteurs et artisans
+        engagés pour les Ardennes, et nous adaptons chaque menu à votre événement.
+      </p>
+    </div>
+
+    <figure class="duo__visuel" appReveal [delai]="150">
+      <app-photo [nom]="photos.cuisine.nom" [alt]="photos.cuisine.alt" [prioritaire]="true" />
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <figure class="portrait conteneur" appReveal>
+    <div class="portrait__cadre">
+      <app-photo
+        [nom]="photos.duo.nom"
+        [alt]="photos.duo.alt"
+        tailles="(max-width: 767px) 80vw, 18rem"
+      />
+    </div>
+    <figcaption class="portrait__legende">Léa et Arnaud, à Cheveuges</figcaption>
+  </figure>
+</section>
+
+<section class="section section--teinte">
+  <div class="conteneur appel" appReveal>
+    <h2 class="appel__titre">Envie de cuisiner ensemble pour votre événement ?</h2>
+    <a routerLink="/contact" class="bouton bouton--principal">Demander un devis</a>
+  </div>
+</section>

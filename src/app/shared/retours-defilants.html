@@ -1,0 +1,57 @@
+@if (retours().length) {
+  <section class="section section--teinte retours" aria-labelledby="retours-titre">
+    <div class="conteneur retours__entete">
+      <div>
+        <p class="eyebrow">Vos retours</p>
+        <h2 id="retours-titre" class="titre-section">Vos mots nous touchent</h2>
+      </div>
+      <button type="button" class="bouton retours__pause" (click)="basculerPause()">
+        {{ enPause() ? 'Reprendre le défilement' : 'Mettre en pause' }}
+      </button>
+    </div>
+
+    <div
+      class="retours__zone"
+      [class.retours__zone--pause]="enPause()"
+      [style.--retours-duree]="duree()"
+    >
+      <div class="retours__piste">
+        <ul class="retours__liste">
+          <ng-container
+            [ngTemplateOutlet]="carte"
+            [ngTemplateOutletContext]="{ $implicit: cartes() }"
+          />
+        </ul>
+        <ul class="retours__liste retours__liste--copie" aria-hidden="true">
+          <ng-container
+            [ngTemplateOutlet]="carte"
+            [ngTemplateOutletContext]="{ $implicit: cartes() }"
+          />
+        </ul>
+      </div>
+    </div>
+  </section>
+}
+
+<ng-template #carte let-cartes>
+  @for (retour of cartes; track $index) {
+    <li class="retours__carte">
+      <figure class="retour">
+        <blockquote class="retour__texte">
+          <span class="retour__guillemet" aria-hidden="true">&ldquo;</span>
+          <p>{{ retour.texte }}</p>
+        </blockquote>
+        @if (retour.auteur || retour.prestation) {
+          <figcaption class="retour__signature">
+            @if (retour.auteur) {
+              <span class="retour__auteur">{{ retour.auteur }}</span>
+            }
+            @if (retour.prestation) {
+              <span class="retour__prestation">{{ retour.prestation }}</span>
+            }
+          </figcaption>
+        }
+      </figure>
+    </li>
+  }
+</ng-template>

@@ -1,0 +1,221 @@
+// Composants transverses utilisés par plusieurs pages.
+
+@use 'breakpoints' as *;
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.6rem;
+  border: 1.5px solid var(--color-texte);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-texte);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duree-court) var(--ease-out),
+    color var(--duree-court) var(--ease-out),
+    transform var(--duree-court) var(--ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--principal {
+    border-color: var(--color-texte);
+    background: var(--color-texte);
+    color: var(--color-papier);
+
+    &:hover {
+      background: var(--color-sauge);
+      border-color: var(--color-sauge);
+    }
+  }
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-sauge);
+}
+
+.section {
+  padding-block: var(--space-24);
+
+  &--teinte {
+    background: var(--color-creme);
+  }
+}
+
+.titre-section {
+  font-size: var(--text-2xl);
+  max-width: 18ch;
+}
+
+.titre-page {
+  font-size: clamp(3rem, 2rem + 5vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.page-entete {
+  padding-block: clamp(var(--space-12), 7vw, var(--space-24)) var(--space-12);
+
+  &__intro {
+    max-width: 60ch;
+    margin-top: var(--space-6);
+    font-size: var(--text-lg);
+    color: color-mix(in srgb, var(--color-texte) 80%, transparent);
+  }
+}
+
+// Effet machine à écrire, piloté par TypewriterDirective.
+.typewriter--en-cours::after,
+.typewriter--termine::after {
+  content: '';
+  display: inline-block;
+  width: 0.06em;
+  height: 0.8em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background: var(--color-sauge);
+}
+
+.typewriter--en-cours::after {
+  animation: curseur 0.9s steps(1) infinite;
+}
+
+.typewriter--termine::after {
+  animation:
+    curseur 0.9s steps(1) 2,
+    disparition 0.4s ease 2s forwards;
+}
+
+@keyframes curseur {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes disparition {
+  to {
+    opacity: 0;
+  }
+}
+
+// Balise de texte à compléter avant la mise en ligne.
+.a-completer {
+  padding-inline: 0.25em;
+  background: var(--color-abricot);
+  border-radius: 4px;
+}
+
+// Apparition au défilement, pilotée par RevealDirective.
+.reveal--pret {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out) var(--reveal-delai, 0ms),
+    transform 0.9s var(--ease-out) var(--reveal-delai, 0ms);
+
+  &.reveal--visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Lien d'évitement : masqué jusqu'à la prise de focus au clavier.
+.lien-evitement {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-encre);
+  color: var(--color-papier);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// Deux colonnes visuel et texte, empilées sur mobile.
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(var(--space-8), 5vw, var(--space-16));
+  align-items: center;
+
+  @include sous($bp-mobile-large) {
+    grid-template-columns: 1fr;
+  }
+
+  &__texte > :where(* + *) {
+    margin-top: var(--space-4);
+  }
+
+  &__visuel {
+    margin: 0;
+
+    app-photo {
+      border-radius: var(--radius-petale);
+      box-shadow: var(--shadow-doux);
+    }
+  }
+
+  // Le visuel passe à gauche sur desktop ; sur mobile, le texte reste en premier.
+  &--inverse &__visuel {
+    order: -1;
+
+    @include sous($bp-mobile-large) {
+      order: 0;
+    }
+  }
+}
+
+// Bandeau d'appel à l'action en fin de page.
+.appel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: clamp(var(--space-8), 5vw, var(--space-16));
+  border-radius: 2rem;
+  background: var(--color-encre);
+  color: var(--color-papier);
+
+  @include sous($bp-mobile-large) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__titre {
+    max-width: 16ch;
+    font-size: var(--text-2xl);
+  }
+
+  .bouton {
+    border-color: var(--color-papier);
+    color: var(--color-papier);
+  }
+
+  .bouton--principal {
+    border-color: var(--color-abricot);
+    background: var(--color-abricot);
+    color: var(--color-encre);
+
+    &:hover {
+      border-color: var(--color-creme);
+      background: var(--color-creme);
+    }
+  }
+}

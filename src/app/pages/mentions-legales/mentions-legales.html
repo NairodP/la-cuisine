@@ -1,0 +1,39 @@
+<div class="conteneur page-entete">
+  <p class="eyebrow">Informations légales</p>
+  <h1 class="titre-page">Mentions légales</h1>
+</div>
+
+<section class="section">
+  <div class="conteneur mentions">
+    <h2 class="titre-section">Éditeur du site</h2>
+    <p>
+      <span class="a-completer">Forme juridique, capital et raison sociale</span><br />
+      Exploitée par Léa et Arnaud sous le nom commercial {{ site.nom }}<br />
+      <span class="a-completer">Adresse postale complète</span><br />
+      <span class="a-completer">Numéro SIRET</span><br />
+      Ville : {{ site.ville }} ({{ site.departement }})
+    </p>
+
+    <h2 class="titre-section">Hébergement</h2>
+    <p>
+      <span class="a-completer">Nom, adresse et contact de l’hébergeur du site</span>
+    </p>
+
+    <h2 class="titre-section">Propriété intellectuelle</h2>
+    <p>
+      L’ensemble des textes, photographies et visuels présentés sur ce site sont la propriété de
+      {{ site.nom }}. Toute reproduction, même partielle, est interdite sans accord préalable.
+    </p>
+
+    <h2 class="titre-section">Données personnelles</h2>
+    <p>
+      Ce site ne collecte aucun formulaire de contact. Lorsque vous nous écrivez par message, par
+      e-mail ou par téléphone, les informations transmises servent uniquement à répondre à votre
+      demande de devis. Elles ne sont ni revendues ni transmises à des tiers.
+    </p>
+    <p>
+      Pour exercer vos droits d’accès, de rectification ou de suppression, écrivez-nous à
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+    </p>
+  </div>
+</section>

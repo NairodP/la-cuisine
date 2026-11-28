@@ -1,0 +1,145 @@
+@use 'breakpoints' as *;
+
+.retours {
+  &__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  &__pause {
+    flex: none;
+  }
+
+  // Les bords se fondent pour que les cartes entrent et sortent en douceur.
+  &__zone {
+    --retours-espace: var(--space-6);
+
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+
+    &:hover .retours__piste,
+    &--pause .retours__piste {
+      animation-play-state: paused;
+    }
+  }
+
+  // Deux listes identiques côte à côte : un décalage de 50 % boucle sans rupture.
+  &__piste {
+    display: flex;
+    width: max-content;
+    animation: defilement var(--retours-duree, 30s) linear infinite;
+  }
+
+  &__liste {
+    display: flex;
+    gap: var(--retours-espace);
+    margin: 0;
+    padding: 0 var(--retours-espace) 0 0;
+    list-style: none;
+  }
+
+  &__carte {
+    flex: none;
+    width: clamp(17rem, 28vw, 24rem);
+
+    @include sous($bp-mobile-petit) {
+      width: min(21rem, 82vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__zone {
+      overflow-x: auto;
+      mask-image: none;
+    }
+
+    &__piste {
+      animation: none;
+    }
+
+    &__liste--copie,
+    &__pause {
+      display: none;
+    }
+  }
+}
+
+.retour {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-8);
+  border: 1px solid rgb(120 156 132 / 0.25);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, var(--color-papier), var(--color-creme));
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--duree-moyen) var(--ease-out);
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  @include sous($bp-mobile-petit) {
+    padding: var(--space-6);
+  }
+
+  &__texte {
+    flex: 1;
+    margin: 0;
+
+    .retour__guillemet {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-family: var(--font-display);
+      font-size: 4.5rem;
+      line-height: 0.7;
+      color: var(--color-sauge);
+    }
+
+    p {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-style: italic;
+      line-height: 1.4;
+
+      @include sous($bp-mobile-petit) {
+        font-size: var(--text-base);
+      }
+    }
+  }
+
+  &__signature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgb(120 156 132 / 0.35);
+    font-size: var(--text-sm);
+  }
+
+  &__auteur {
+    font-weight: 700;
+  }
+
+  &__prestation {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-sauge);
+  }
+}
+
+@keyframes defilement {
+  to {
+    transform: translateX(-50%);
+  }
+}

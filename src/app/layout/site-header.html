@@ -1,0 +1,53 @@
+<header class="entete" [class.entete--defile]="defile()">
+  <div class="conteneur entete__ligne">
+    <a routerLink="/" class="entete__marque">
+      <img
+        src="images/logo-la-cuisine-112.webp"
+        alt=""
+        width="112"
+        height="112"
+        class="entete__logo"
+      />
+      <span class="entete__nom">LA Cuisine</span>
+    </a>
+
+    <button
+      type="button"
+      class="entete__bouton"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuOuvert()"
+      (click)="basculerMenu()"
+    >
+      <span class="visually-hidden">{{ menuOuvert() ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+      <span class="entete__trait entete__trait--haut"></span>
+      <span class="entete__trait entete__trait--bas"></span>
+    </button>
+
+    <nav
+      id="menu-principal"
+      class="entete__nav"
+      [class.entete__nav--ouvert]="menuOuvert()"
+      aria-label="Navigation principale"
+    >
+      <ul class="entete__liste">
+        @for (lien of liens; track lien.chemin) {
+          <li>
+            <a
+              class="entete__lien"
+              [routerLink]="lien.chemin"
+              routerLinkActive="entete__lien--actif"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: lien.chemin === '/' }"
+              (click)="fermerMenu()"
+            >
+              {{ lien.libelle }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a routerLink="/contact" class="bouton bouton--principal" (click)="fermerMenu()">
+        Demander un devis
+      </a>
+    </nav>
+  </div>
+</header>

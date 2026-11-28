@@ -1,0 +1,113 @@
+<div class="conteneur page-entete" appReveal>
+  <p class="eyebrow">Galerie</p>
+  <h1 class="titre-page">Nos réalisations</h1>
+  <p class="page-entete__intro">
+    Quelques instants de nos cuisines : apéritifs, buffets, pâtisseries et saisons en Ardennes.
+  </p>
+</div>
+
+<section class="section">
+  <div class="conteneur">
+    <h2 class="galerie__categorie">Saison de printemps</h2>
+    <ul class="galerie__grille" role="list">
+      <li appReveal>
+        <app-photo [nom]="photos.flan.nom" [alt]="photos.flan.alt" [prioritaire]="true" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.gateauFraises.nom" [alt]="photos.gateauFraises.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.abricot.nom" [alt]="photos.abricot.alt" />
+      </li>
+    </ul>
+
+    <h2 class="galerie__categorie">Saison d’automne</h2>
+    <ul class="galerie__grille" role="list">
+      <li appReveal>
+        <app-photo [nom]="photos.citrouille.nom" [alt]="photos.citrouille.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.fantome.nom" [alt]="photos.fantome.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.ensemble.nom" [alt]="photos.ensemble.alt" />
+      </li>
+    </ul>
+
+    <h2 class="galerie__categorie">Pâtisseries</h2>
+    <ul class="galerie__grille" role="list">
+      <li appReveal>
+        <app-photo [nom]="photos.chocolat.nom" [alt]="photos.chocolat.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.fraises.nom" [alt]="photos.fraises.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.rayures.nom" [alt]="photos.rayures.alt" />
+      </li>
+      <li appReveal>
+        <app-photo [nom]="photos.noix.nom" [alt]="photos.noix.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.pistache.nom" [alt]="photos.pistache.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.orange.nom" [alt]="photos.orange.alt" />
+      </li>
+      <li appReveal>
+        <app-photo [nom]="photos.prune.nom" [alt]="photos.prune.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.cerises.nom" [alt]="photos.cerises.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.romarin.nom" [alt]="photos.romarin.alt" />
+      </li>
+    </ul>
+
+    <h2 class="galerie__categorie">Apéritifs, buffets et terrines</h2>
+    <ul class="galerie__grille" role="list">
+      <li appReveal>
+        <app-photo [nom]="photos.canapes.nom" [alt]="photos.canapes.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.buffet.nom" [alt]="photos.buffet.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.bouchees.nom" [alt]="photos.bouchees.alt" />
+      </li>
+      <li appReveal>
+        <app-photo [nom]="photos.verrines.nom" [alt]="photos.verrines.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.douceurs.nom" [alt]="photos.douceurs.alt" />
+      </li>
+      <li appReveal [delai]="200">
+        <app-photo [nom]="photos.choux.nom" [alt]="photos.choux.alt" />
+      </li>
+      <li appReveal>
+        <app-photo [nom]="photos.terrines.nom" [alt]="photos.terrines.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.accueil.nom" [alt]="photos.accueil.alt" />
+      </li>
+    </ul>
+
+    <h2 class="galerie__categorie">En cuisine</h2>
+    <ul class="galerie__grille" role="list">
+      <li appReveal>
+        <app-photo [nom]="photos.cuisine.nom" [alt]="photos.cuisine.alt" />
+      </li>
+      <li appReveal [delai]="100">
+        <app-photo [nom]="photos.oeufs.nom" [alt]="photos.oeufs.alt" />
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--teinte">
+  <div class="conteneur appel" appReveal>
+    <h2 class="appel__titre">Une envie particulière pour votre événement ?</h2>
+    <a routerLink="/contact" class="bouton bouton--principal">Demander un devis</a>
+  </div>
+</section>
