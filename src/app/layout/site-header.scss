@@ -27,29 +27,19 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-8);
-    min-height: 88px;
+    min-height: 104px;
   }
 
   &__marque {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
     text-decoration: none;
   }
 
   &__logo {
-    width: 56px;
-    height: 56px;
-    transition: transform var(--duree-moyen) var(--ease-out);
-
-    .entete__marque:hover & {
-      transform: rotate(-8deg) scale(1.05);
-    }
-  }
-
-  &__texte {
     width: auto;
-    height: 48px;
+    height: 84px;
+    padding-block: var(--space-1);
   }
 
   &__nav {
@@ -203,14 +193,7 @@
 }
 
 @include sous($bp-mobile-petit) {
-  .entete {
-    &__texte {
-      height: 38px;
-    }
-
-    &__logo {
-      width: 46px;
-      height: 46px;
-    }
+  .entete__logo {
+    height: 68px;
   }
 }
