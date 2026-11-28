@@ -54,16 +54,17 @@
 
 .produits {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+// Carte horizontale compacte : photo à gauche, texte et quantité à droite.
 .produit {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   overflow: hidden;
   border-radius: 1.25rem;
   background: var(--color-papier);
@@ -76,58 +77,73 @@
   }
 
   app-photo {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
+    min-height: 100%;
   }
 
   &__corps {
     display: flex;
-    flex: 1;
     flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-4);
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
   }
 
   &__nom {
-    font-size: var(--text-lg);
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.15;
   }
 
   &__description {
-    flex: 1;
     margin: 0;
-    font-size: var(--text-sm);
+    color: color-mix(in srgb, var(--color-texte) 62%, transparent);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
+  &__pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
   }
 
   &__prix {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2);
+    flex-direction: column;
     margin: 0;
-    font-size: var(--text-sm);
+    line-height: 1.2;
 
     strong {
+      color: color-mix(in srgb, var(--color-sauge) 65%, var(--color-texte));
       font-size: var(--text-base);
+    }
+
+    span {
+      color: color-mix(in srgb, var(--color-texte) 55%, transparent);
+      font-size: var(--text-xs);
     }
   }
 }
 
 .quantite {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  align-self: flex-start;
-  margin-top: var(--space-2);
-  border: 1.5px solid var(--color-texte);
+  border: 1.5px solid var(--color-sable);
   border-radius: var(--radius-pill);
 
   &__bouton {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2rem;
+    height: 2rem;
     border: 0;
     border-radius: 50%;
     background: transparent;
     color: var(--color-texte);
     font: inherit;
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     cursor: pointer;
     transition: background-color 0.25s var(--ease-out);
 
@@ -142,7 +158,7 @@
   }
 
   &__champ {
-    width: 2.75rem;
+    width: 2.1rem;
     padding: 0;
     border: 0;
     background: transparent;

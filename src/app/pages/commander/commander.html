@@ -50,43 +50,45 @@
                     <div class="produit__corps">
                       <h4 class="produit__nom">{{ produit.nom }}</h4>
                       <p class="produit__description">{{ produit.description }}</p>
-                      <p class="produit__prix">
-                        <strong>{{ formaterPrix(produit.prix) }}</strong>
-                        <span>{{ produit.unite }}</span>
-                      </p>
-                      <div
-                        class="quantite"
-                        role="group"
-                        [attr.aria-label]="'Quantité de ' + produit.nom"
-                      >
-                        <button
-                          type="button"
-                          class="quantite__bouton"
-                          aria-label="Retirer un"
-                          [disabled]="quantite(produit.id) === 0"
-                          (click)="ajouter(produit.id, -1)"
-                        >
-                          −
-                        </button>
-                        <input
-                          class="quantite__champ"
-                          type="number"
-                          inputmode="numeric"
-                          min="0"
-                          [max]="quantiteMax"
+                      <div class="produit__pied">
+                        <p class="produit__prix">
+                          <strong>{{ formaterPrix(produit.prix) }}</strong>
+                          <span>{{ produit.unite }}</span>
+                        </p>
+                        <div
+                          class="quantite"
+                          role="group"
                           [attr.aria-label]="'Quantité de ' + produit.nom"
-                          [value]="quantite(produit.id)"
-                          (change)="saisir(produit.id, $event)"
-                        />
-                        <button
-                          type="button"
-                          class="quantite__bouton"
-                          aria-label="Ajouter un"
-                          [disabled]="quantite(produit.id) >= quantiteMax"
-                          (click)="ajouter(produit.id, 1)"
                         >
-                          +
-                        </button>
+                          <button
+                            type="button"
+                            class="quantite__bouton"
+                            aria-label="Retirer un"
+                            [disabled]="quantite(produit.id) === 0"
+                            (click)="ajouter(produit.id, -1)"
+                          >
+                            −
+                          </button>
+                          <input
+                            class="quantite__champ"
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            [max]="quantiteMax"
+                            [attr.aria-label]="'Quantité de ' + produit.nom"
+                            [value]="quantite(produit.id)"
+                            (change)="saisir(produit.id, $event)"
+                          />
+                          <button
+                            type="button"
+                            class="quantite__bouton"
+                            aria-label="Ajouter un"
+                            [disabled]="quantite(produit.id) >= quantiteMax"
+                            (click)="ajouter(produit.id, 1)"
+                          >
+                            +
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </li>
