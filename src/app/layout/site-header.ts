@@ -21,6 +21,7 @@ export class SiteHeader {
     { libelle: 'Qui sommes-nous', chemin: '/qui-sommes-nous' },
     { libelle: 'Prestations', chemin: '/prestations' },
     { libelle: 'Galerie', chemin: '/galerie' },
+    { libelle: 'Commander', chemin: '/commander' },
     { libelle: 'Contact', chemin: '/contact' },
   ];
 

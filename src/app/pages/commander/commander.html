@@ -1,0 +1,312 @@
+<div class="conteneur page-entete" appReveal>
+  <p class="eyebrow">Commander</p>
+  <h1 class="titre-page">Nos <em>incontournables</em></h1>
+  <p class="page-entete__intro">
+    Choisissez vos produits, indiquez la date souhaitée et envoyez votre demande. Léa et Arnaud
+    reviennent vers vous pour la confirmer.
+  </p>
+</div>
+
+@if (statut() === 'succes') {
+  <section class="section">
+    <div class="conteneur">
+      <div class="confirmation" id="confirmation" tabindex="-1" role="status">
+        <p class="eyebrow">Commande envoyée</p>
+        <h2 class="titre-section">Merci, <em>à très vite</em></h2>
+        <p>
+          Votre demande est bien partie. Nous revenons vers vous rapidement pour confirmer le
+          détail, les tarifs et l’horaire.
+        </p>
+        <button type="button" class="bouton bouton--principal" (click)="nouvelleCommande()">
+          Nouvelle commande
+        </button>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="section section--teinte">
+    <div class="conteneur commande">
+      <form
+        id="commande"
+        class="commande__formulaire"
+        [formGroup]="formulaire"
+        (ngSubmit)="envoyer()"
+        novalidate
+      >
+        <div class="etape">
+          <h2 class="etape__titre"><span class="etape__numero">1</span> Vos produits</h2>
+
+          @for (categorie of catalogue; track categorie.id) {
+            <div class="categorie">
+              <h3 class="categorie__titre">{{ categorie.titre }}</h3>
+              <ul class="produits" role="list">
+                @for (produit of categorie.produits; track produit.id) {
+                  <li class="produit" [class.produit--choisi]="quantite(produit.id) > 0">
+                    <app-photo
+                      [nom]="produit.photo.nom"
+                      [alt]="produit.photo.alt"
+                      tailles="(min-width: 992px) 25vw, 50vw"
+                    />
+                    <div class="produit__corps">
+                      <h4 class="produit__nom">{{ produit.nom }}</h4>
+                      <p class="produit__description">{{ produit.description }}</p>
+                      <p class="produit__prix">
+                        <strong>{{ formaterPrix(produit.prix) }}</strong>
+                        <span>{{ produit.unite }}</span>
+                      </p>
+                      <div
+                        class="quantite"
+                        role="group"
+                        [attr.aria-label]="'Quantité de ' + produit.nom"
+                      >
+                        <button
+                          type="button"
+                          class="quantite__bouton"
+                          aria-label="Retirer un"
+                          [disabled]="quantite(produit.id) === 0"
+                          (click)="ajouter(produit.id, -1)"
+                        >
+                          −
+                        </button>
+                        <input
+                          class="quantite__champ"
+                          type="number"
+                          inputmode="numeric"
+                          min="0"
+                          [max]="quantiteMax"
+                          [attr.aria-label]="'Quantité de ' + produit.nom"
+                          [value]="quantite(produit.id)"
+                          (change)="saisir(produit.id, $event)"
+                        />
+                        <button
+                          type="button"
+                          class="quantite__bouton"
+                          aria-label="Ajouter un"
+                          [disabled]="quantite(produit.id) >= quantiteMax"
+                          (click)="ajouter(produit.id, 1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <div class="etape">
+          <h2 class="etape__titre"><span class="etape__numero">2</span> Vos coordonnées</h2>
+
+          <div class="champs">
+            <div class="champ">
+              <label for="nom">Nom et prénom</label>
+              <input
+                id="nom"
+                type="text"
+                formControlName="nom"
+                autocomplete="name"
+                [attr.aria-invalid]="afficherErreur('nom') || null"
+                [attr.aria-describedby]="afficherErreur('nom') ? 'nom-erreur' : null"
+              />
+              @if (afficherErreur('nom')) {
+                <p class="champ__erreur" id="nom-erreur">Indiquez votre nom.</p>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <input
+                id="telephone"
+                type="tel"
+                formControlName="telephone"
+                autocomplete="tel"
+                [attr.aria-invalid]="afficherErreur('telephone') || null"
+                [attr.aria-describedby]="afficherErreur('telephone') ? 'telephone-erreur' : null"
+              />
+              @if (afficherErreur('telephone')) {
+                <p class="champ__erreur" id="telephone-erreur">
+                  Indiquez un numéro valide, par exemple 06 12 34 56 78.
+                </p>
+              }
+            </div>
+
+            <div class="champ champ--large">
+              <label for="email">Adresse e-mail</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                [attr.aria-invalid]="afficherErreur('email') || null"
+                [attr.aria-describedby]="afficherErreur('email') ? 'email-erreur' : null"
+              />
+              @if (afficherErreur('email')) {
+                <p class="champ__erreur" id="email-erreur">Indiquez une adresse e-mail valide.</p>
+              }
+            </div>
+
+            <fieldset class="champ champ--large choix">
+              <legend>Réception</legend>
+              <label class="choix__option">
+                <input type="radio" formControlName="mode" value="retrait" />
+                <span>Retrait sur place</span>
+              </label>
+              <label class="choix__option">
+                <input type="radio" formControlName="mode" value="livraison" />
+                <span>Livraison (jusqu’à {{ site.rayonLivraisonKm }}&nbsp;km)</span>
+              </label>
+            </fieldset>
+
+            @if (mode() === 'livraison') {
+              <div class="champ champ--large">
+                <label for="adresse">Adresse de livraison</label>
+                <input
+                  id="adresse"
+                  type="text"
+                  formControlName="adresse"
+                  autocomplete="street-address"
+                  [attr.aria-invalid]="adresseManquante() || null"
+                  [attr.aria-describedby]="adresseManquante() ? 'adresse-erreur' : null"
+                />
+                @if (adresseManquante()) {
+                  <p class="champ__erreur" id="adresse-erreur">Indiquez l’adresse de livraison.</p>
+                }
+              </div>
+            }
+
+            <div class="champ">
+              <label for="date">Date souhaitée</label>
+              <input
+                id="date"
+                type="date"
+                formControlName="date"
+                [attr.aria-invalid]="afficherErreur('date') || null"
+                [attr.aria-describedby]="afficherErreur('date') ? 'date-erreur' : null"
+              />
+              @if (afficherErreur('date')) {
+                <p class="champ__erreur" id="date-erreur">Choisissez une date à venir.</p>
+              }
+            </div>
+
+            <div class="champ champ--large">
+              <label for="commentaire"
+                >Précisions <span class="champ__option">(facultatif)</span></label
+              >
+              <textarea
+                id="commentaire"
+                rows="3"
+                formControlName="commentaire"
+                maxlength="500"
+              ></textarea>
+            </div>
+
+            <div class="champ piege" aria-hidden="true">
+              <label for="piege">Ne pas remplir</label>
+              <input
+                id="piege"
+                type="text"
+                formControlName="piege"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="champ champ--large">
+              <label class="consentement">
+                <input
+                  type="checkbox"
+                  formControlName="consentement"
+                  [attr.aria-invalid]="afficherErreur('consentement') || null"
+                  [attr.aria-describedby]="
+                    afficherErreur('consentement') ? 'consentement-erreur' : null
+                  "
+                />
+                <span>
+                  J’accepte que ces informations soient utilisées pour traiter ma commande (<a
+                    routerLink="/mentions-legales"
+                    >en savoir plus</a
+                  >).
+                </span>
+              </label>
+              @if (afficherErreur('consentement')) {
+                <p class="champ__erreur" id="consentement-erreur">
+                  Ce consentement est nécessaire pour envoyer la commande.
+                </p>
+              }
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="recap" id="recapitulatif" aria-labelledby="recap-titre" tabindex="-1">
+        <h2 class="recap__titre" id="recap-titre">Récapitulatif</h2>
+
+        @if (lignes().length === 0) {
+          <p
+            class="recap__vide"
+            id="commande-vide"
+            tabindex="-1"
+            [class.recap__vide--erreur]="tentative()"
+          >
+            Aucun produit sélectionné pour le moment.
+          </p>
+        } @else {
+          <ul class="recap__liste" role="list">
+            @for (ligne of lignes(); track ligne.produit.id) {
+              <li class="recap__ligne">
+                <div>
+                  <p class="recap__nom">{{ ligne.produit.nom }}</p>
+                  <p class="recap__detail">{{ libelleLigne(ligne) }}</p>
+                </div>
+                <button type="button" class="recap__retirer" (click)="retirer(ligne.produit.id)">
+                  Retirer<span class="visually-hidden"> {{ ligne.produit.nom }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+
+        <p class="recap__total">
+          <span>Total estimé</span>
+          <strong>{{ totalTexte() }}</strong>
+        </p>
+        <p class="recap__note">
+          Les tarifs et la date sont confirmés par Léa et Arnaud avant toute validation.
+        </p>
+
+        @if (statut() === 'erreur') {
+          <p class="recap__erreur" role="alert">
+            L’envoi a échoué. Réessayez, ou
+            <a [href]="lienSecours()">envoyez-nous la commande par e-mail</a>
+            ou appelez le <a href="tel:{{ site.telephoneLien }}">{{ site.telephoneAffiche }}</a>.
+          </p>
+        }
+
+        <button
+          type="submit"
+          form="commande"
+          class="bouton bouton--principal recap__envoi"
+          [disabled]="statut() === 'envoi'"
+        >
+          {{ statut() === 'envoi' ? 'Envoi en cours…' : 'Envoyer la commande' }}
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <div class="barre">
+    <p class="barre__texte">
+      <strong>{{ nombreArticles() }}</strong> article{{ nombreArticles() > 1 ? 's' : '' }} ·
+      {{ totalTexte() }}
+    </p>
+    <button
+      type="button"
+      class="bouton bouton--principal barre__bouton"
+      (click)="allerAuRecapitulatif()"
+    >
+      Voir le récapitulatif
+    </button>
+  </div>
+}

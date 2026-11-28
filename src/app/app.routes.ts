@@ -23,6 +23,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
   {
+    path: 'commander',
+    loadComponent: () => import('./pages/commander/commander').then((m) => m.Commander),
+  },
+  {
     path: 'mentions-legales',
     loadComponent: () =>
       import('./pages/mentions-legales/mentions-legales').then((m) => m.MentionsLegales),
