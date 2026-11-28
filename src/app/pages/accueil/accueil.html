@@ -28,32 +28,40 @@
   <div class="conteneur">
     <div class="accueil__entete" appReveal>
       <p class="eyebrow">Nos engagements</p>
-      <h2 id="pourquoi-titre" class="titre-section">Pourquoi nous choisir ?</h2>
+      <h2 id="pourquoi-titre" class="titre-section">Pourquoi nous <em>choisir</em> ?</h2>
     </div>
 
     <ul class="atouts">
-      <li class="atout" appReveal>
+      <li class="atout atout--encre" appReveal>
         <span class="atout__numero">01</span>
-        <h3 class="atout__titre">Cuisine faite maison</h3>
-        <p>Nous préparons chaque plat à quatre mains, avec amour et exigence.</p>
+        <div>
+          <h3 class="atout__titre">Cuisine faite maison</h3>
+          <p>Nous préparons chaque plat à quatre mains, avec amour et exigence.</p>
+        </div>
       </li>
-      <li class="atout" appReveal [delai]="120">
+      <li class="atout atout--abricot" appReveal [delai]="120">
         <span class="atout__numero">02</span>
-        <h3 class="atout__titre">Produits de saison</h3>
-        <p>
-          Nous sélectionnons des produits de qualité chez des producteurs et artisans engagés pour
-          les Ardennes.
-        </p>
+        <div>
+          <h3 class="atout__titre">Produits de saison</h3>
+          <p>
+            Nous sélectionnons des produits de qualité chez des producteurs et artisans engagés pour
+            les Ardennes.
+          </p>
+        </div>
       </li>
-      <li class="atout" appReveal [delai]="240">
+      <li class="atout atout--sauge" appReveal [delai]="240">
         <span class="atout__numero">03</span>
-        <h3 class="atout__titre">Menus sur mesure</h3>
-        <p>Nous imaginons chaque menu de mariage en accord avec la date et vos envies.</p>
+        <div>
+          <h3 class="atout__titre">Menus sur mesure</h3>
+          <p>Nous imaginons chaque menu de mariage en accord avec la date et vos envies.</p>
+        </div>
       </li>
-      <li class="atout" appReveal [delai]="360">
+      <li class="atout atout--papier" appReveal [delai]="360">
         <span class="atout__numero">04</span>
-        <h3 class="atout__titre">Livraison locale</h3>
-        <p>Nous livrons jusqu’à {{ site.rayonLivraisonKm }} km autour de {{ site.ville }}.</p>
+        <div>
+          <h3 class="atout__titre">Livraison locale</h3>
+          <p>Nous livrons jusqu’à {{ site.rayonLivraisonKm }} km autour de {{ site.ville }}.</p>
+        </div>
       </li>
     </ul>
   </div>
@@ -63,7 +71,7 @@
   <div class="conteneur duo duo--inverse">
     <div class="duo__texte" appReveal>
       <p class="eyebrow">Apéritifs et buffets</p>
-      <h2 class="titre-section">Des bouchées qui ouvrent l’appétit</h2>
+      <h2 class="titre-section">Des bouchées qui ouvrent l’<em>appétit</em></h2>
       <p>
         Nous dressons avec soin canapés, amuse-bouches et buffets pour vos réceptions, de l’apéritif
         au dessert.
@@ -81,35 +89,50 @@
     <div class="instagram" appReveal>
       <div class="instagram__texte">
         <p class="eyebrow">Suivez-nous</p>
-        <h2 class="titre-section">Toutes nos nouveautés sur Instagram</h2>
-        <p>
-          Nos créations du moment et les coulisses de nos préparations sont d’abord publiées sur
-          {{ site.instagramPseudo }}.
-        </p>
+        <h2 class="titre-section">Toutes nos nouveautés sur <em>Instagram</em></h2>
+        <p>Nos créations du moment et les coulisses de nos préparations, en avant-première.</p>
+        <a
+          [href]="site.instagramUrl"
+          class="bouton bouton--principal instagram__bouton"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect
+              x="3"
+              y="3"
+              width="18"
+              height="18"
+              rx="5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
+          </svg>
+          Suivre {{ site.instagramPseudo }}
+          <span class="visually-hidden">(nouvelle fenêtre)</span>
+        </a>
       </div>
-      <a
-        [href]="site.instagramUrl"
-        class="bouton bouton--principal instagram__bouton"
-        target="_blank"
-        rel="noopener"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <rect
-            x="3"
-            y="3"
-            width="18"
-            height="18"
-            rx="5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          />
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
-        </svg>
-        Suivre {{ site.instagramPseudo }}
-        <span class="visually-hidden">(nouvelle fenêtre)</span>
-      </a>
+
+      <div class="instagram__mosaique">
+        <app-photo
+          [nom]="photos.gateauFraises.nom"
+          [alt]="photos.gateauFraises.alt"
+          tailles="(max-width: 991px) 30vw, 14vw"
+        />
+        <app-photo
+          [nom]="photos.cuisine.nom"
+          [alt]="photos.cuisine.alt"
+          tailles="(max-width: 991px) 30vw, 14vw"
+        />
+        <app-photo
+          [nom]="photos.bouchees.nom"
+          [alt]="photos.bouchees.alt"
+          tailles="(max-width: 991px) 30vw, 14vw"
+        />
+      </div>
     </div>
   </div>
 </section>

@@ -3,9 +3,12 @@
 @use 'breakpoints' as *;
 
 .bouton {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  overflow: hidden;
   padding: 0.85rem 1.6rem;
   border: 1.5px solid var(--color-texte);
   border-radius: var(--radius-pill);
@@ -16,33 +19,64 @@
   background: transparent;
   cursor: pointer;
   transition:
-    background-color var(--duree-court) var(--ease-out),
-    color var(--duree-court) var(--ease-out),
-    transform var(--duree-court) var(--ease-out);
+    border-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
 
-  &:hover {
-    transform: translateY(-2px);
+  // Remplissage plein qui monte depuis le bas, sans dégradé ni déplacement du bouton.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bouton-survol, var(--color-texte));
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.4s var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bouton-texte-survol, var(--color-papier));
+
+    &::before {
+      clip-path: inset(0);
+    }
+  }
+
+  &:active {
+    opacity: 0.9;
   }
 
   &--principal {
-    border-color: var(--color-texte);
+    --bouton-survol: var(--color-sauge);
+
     background: var(--color-texte);
     color: var(--color-papier);
 
-    &:hover {
-      background: var(--color-sauge);
+    &:hover,
+    &:focus-visible {
       border-color: var(--color-sauge);
     }
   }
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   margin: 0 0 var(--space-4);
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-sauge);
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1.5px;
+    background: currentColor;
+  }
 }
 
 .section {
@@ -56,6 +90,12 @@
 .titre-section {
   font-size: var(--text-2xl);
   max-width: 18ch;
+}
+
+// Mot mis en valeur dans un titre : italique et couleur franche, sans dégradé.
+:is(.titre-section, .titre-page) em {
+  font-style: italic;
+  color: var(--color-sauge);
 }
 
 .titre-page {
@@ -204,18 +244,50 @@
   }
 
   .bouton {
+    --bouton-survol: var(--color-papier);
+    --bouton-texte-survol: var(--color-encre);
+
     border-color: var(--color-papier);
     color: var(--color-papier);
   }
 
   .bouton--principal {
+    --bouton-survol: var(--color-creme);
+    --bouton-texte-survol: var(--color-encre);
+
     border-color: var(--color-abricot);
     background: var(--color-abricot);
     color: var(--color-encre);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       border-color: var(--color-creme);
-      background: var(--color-creme);
     }
+  }
+}
+
+// Léger décalage au défilement : la photo glisse un peu plus vite que son cadre.
+@supports (animation-timeline: view()) {
+  .accueil__visuel app-photo,
+  .duo__visuel app-photo {
+    animation: derive linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes derive {
+  from {
+    transform: translateY(2.5rem);
+  }
+
+  to {
+    transform: translateY(-2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accueil__visuel app-photo,
+  .duo__visuel app-photo {
+    animation: none;
   }
 }

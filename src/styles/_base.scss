@@ -34,6 +34,57 @@ h3 {
   font-family: var(--font-display);
   font-weight: 500;
   line-height: 1.05;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-abricot);
+  color: var(--color-encre);
+}
+
+// Barre de progression de lecture, animée par le défilement quand le navigateur le permet.
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--color-sauge);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: progression linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+  }
+}
+
+@keyframes progression {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+// Transition entre deux pages : le contenu se fond, l'en-tête reste en place.
+::view-transition-old(root) {
+  animation: 0.2s var(--ease-out) both fondu-sortie;
+}
+
+::view-transition-new(root) {
+  animation: 0.4s var(--ease-out) 0.1s both fondu-entree;
+}
+
+@keyframes fondu-sortie {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fondu-entree {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 p {
@@ -66,6 +117,16 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 
   *,

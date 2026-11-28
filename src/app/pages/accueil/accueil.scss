@@ -74,10 +74,12 @@
 
 // Bloc Instagram : mise en avant du compte principal entre deux sections.
 .instagram {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
+  overflow: hidden;
   padding: clamp(var(--space-8), 5vw, var(--space-12));
   border-radius: 2rem;
   background: var(--color-abricot);
@@ -93,7 +95,7 @@
   }
 
   &__texte {
-    max-width: 52ch;
+    max-width: 46ch;
 
     > :where(* + *) {
       margin-top: var(--space-4);
@@ -101,7 +103,7 @@
   }
 
   &__bouton {
-    flex: none;
+    margin-top: var(--space-6);
     border-color: var(--color-encre);
 
     svg {
@@ -109,18 +111,51 @@
       height: 20px;
     }
   }
+
+  // Trois vignettes décalées, façon grille de profil.
+  &__mosaique {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    flex: none;
+    width: min(100%, 30rem);
+
+    app-photo {
+      border-radius: var(--radius-md);
+      aspect-ratio: 3 / 4;
+    }
+
+    app-photo:nth-child(2) {
+      margin-top: var(--space-8);
+    }
+  }
 }
 
+// Grille « bento » : cartes de tailles et de couleurs unies variées.
 .atouts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 
+  > :nth-child(1),
+  > :nth-child(4) {
+    grid-column: span 4;
+  }
+
+  > :nth-child(2),
+  > :nth-child(3) {
+    grid-column: span 2;
+  }
+
   @include sous($bp-tablette) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :nth-child(n) {
+      grid-column: span 1;
+    }
   }
 
   @include sous($bp-mobile) {
@@ -129,24 +164,66 @@
 }
 
 .atout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: 15rem;
   padding: var(--space-8);
-  border-radius: var(--radius-md);
+  border-radius: 1.5rem;
   background: var(--color-papier);
 
   &__numero {
     font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-size: clamp(3.5rem, 6vw, 5rem);
     font-style: italic;
+    line-height: 1;
     color: var(--color-sauge);
   }
 
   &__titre {
-    margin-top: var(--space-3);
     margin-bottom: var(--space-3);
     font-size: var(--text-xl);
   }
 
   p {
+    max-width: 38ch;
     color: color-mix(in srgb, var(--color-texte) 80%, transparent);
+  }
+
+  &--encre {
+    background: var(--color-encre);
+    color: var(--color-papier);
+
+    .atout__numero {
+      color: var(--color-abricot);
+    }
+
+    p {
+      color: color-mix(in srgb, var(--color-papier) 80%, transparent);
+    }
+  }
+
+  &--abricot {
+    background: var(--color-abricot);
+
+    .atout__numero,
+    p {
+      color: var(--color-encre);
+    }
+  }
+
+  &--sauge {
+    background: var(--color-sauge);
+    color: var(--color-papier);
+
+    .atout__numero,
+    p {
+      color: var(--color-papier);
+    }
+  }
+
+  &--papier .atout__numero {
+    color: var(--color-sauge);
   }
 }

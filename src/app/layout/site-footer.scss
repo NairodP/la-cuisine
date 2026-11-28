@@ -74,9 +74,68 @@
 
 @include sous($bp-mobile) {
   .pied {
+    padding-block: var(--space-12) var(--space-6);
+    border-radius: 1.5rem 1.5rem 0 0;
+
     &__grille {
       grid-template-columns: 1fr;
       gap: var(--space-8);
+    }
+
+    &__bloc:first-child {
+      align-items: center;
+      text-align: center;
+    }
+
+    &__accroche {
+      max-width: none;
+    }
+
+    &__logo {
+      width: 56px;
+      height: 56px;
+    }
+
+    // Navigation en lignes séparées par un filet, avec un chevron à droite.
+    .pied__bloc--nav .pied__liste {
+      gap: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+
+      li {
+        border-bottom: 1px solid color-mix(in srgb, var(--color-texte) 15%, transparent);
+      }
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: var(--space-2);
+        text-decoration: none;
+
+        &::after {
+          content: '';
+          width: 0.5rem;
+          height: 0.5rem;
+          border: solid currentColor;
+          border-width: 1.5px 1.5px 0 0;
+          transform: rotate(45deg);
+          opacity: 0.55;
+        }
+      }
+    }
+
+    &__bloc {
+      gap: var(--space-3);
+    }
+
+    &__bas {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-8);
+      padding-top: var(--space-4);
+      text-align: center;
     }
   }
 }
