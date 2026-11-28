@@ -19,27 +19,24 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    border: 1.5px solid var(--color-texte);
+    border: 0;
     border-radius: 50%;
-    background: transparent;
+    background: var(--color-creme);
     color: var(--color-texte);
     cursor: pointer;
-    transition:
-      background-color var(--duree-court) var(--ease-out),
-      color var(--duree-court) var(--ease-out);
+    transition: background-color var(--duree-court) var(--ease-out);
 
     svg {
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       fill: currentColor;
     }
 
     &:hover {
-      background: var(--color-texte);
-      color: var(--color-papier);
+      background: var(--color-abricot);
     }
   }
 
