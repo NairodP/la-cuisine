@@ -141,6 +141,28 @@ export class Commander {
     this.document.getElementById('recapitulatif')?.scrollIntoView({ behavior: 'smooth' });
   }
 
+  private premierChampInvalide(): string | null {
+    if (this.lignes().length === 0) {
+      return 'commande-vide';
+    }
+    const { nom, telephone, email, date, consentement } = this.formulaire.controls;
+    const ordre: [string, boolean][] = [
+      ['nom', nom.invalid],
+      ['telephone', telephone.invalid],
+      ['email', email.invalid],
+      ['adresse', this.formulaire.hasError('adresseRequise')],
+      ['date', date.invalid],
+      ['consentement', consentement.invalid],
+    ];
+    return ordre.find(([, invalide]) => invalide)?.[0] ?? null;
+  }
+
+  private montrer(id: string): void {
+    const cible = this.document.getElementById(id);
+    cible?.focus({ preventScroll: true });
+    cible?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   protected async envoyer(): Promise<void> {
     if (this.statut() === 'envoi') {
       return;
@@ -148,12 +170,9 @@ export class Commander {
     this.tentative.set(true);
     this.formulaire.markAllAsTouched();
 
-    if (this.lignes().length === 0 || this.formulaire.invalid) {
-      setTimeout(() =>
-        this.document
-          .querySelector<HTMLElement>('#commande [aria-invalid="true"], #commande-vide')
-          ?.focus(),
-      );
+    const invalide = this.premierChampInvalide();
+    if (invalide) {
+      setTimeout(() => this.montrer(invalide));
       return;
     }
 
