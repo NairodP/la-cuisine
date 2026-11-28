@@ -3,15 +3,44 @@
 .retours {
   &__entete {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-6);
     margin-bottom: var(--space-12);
+
+    > :first-child {
+      flex: 1 1 0;
+      min-width: 0;
+    }
   }
 
   &__pause {
+    display: inline-flex;
     flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1.5px solid var(--color-texte);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-texte);
+    cursor: pointer;
+    transition:
+      background-color var(--duree-court) var(--ease-out),
+      color var(--duree-court) var(--ease-out);
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    &:hover {
+      background: var(--color-texte);
+      color: var(--color-papier);
+    }
   }
 
   // Les bords se fondent pour que les cartes entrent et sortent en douceur.
@@ -76,7 +105,7 @@
   padding: var(--space-8);
   border: 1px solid rgb(120 156 132 / 0.25);
   border-radius: var(--radius-md);
-  background: linear-gradient(160deg, var(--color-papier), var(--color-creme));
+  background: var(--color-papier);
   @media (prefers-reduced-motion: no-preference) {
     transition: transform var(--duree-moyen) var(--ease-out);
 
@@ -120,8 +149,6 @@
     flex-direction: column;
     gap: var(--space-1);
     margin-top: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: 1px solid rgb(120 156 132 / 0.35);
     font-size: var(--text-sm);
   }
 

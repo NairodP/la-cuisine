@@ -5,8 +5,21 @@
         <p class="eyebrow">Vos retours</p>
         <h2 id="retours-titre" class="titre-section">Vos mots nous touchent</h2>
       </div>
-      <button type="button" class="bouton retours__pause" (click)="basculerPause()">
-        {{ enPause() ? 'Reprendre le défilement' : 'Mettre en pause' }}
+      <button
+        type="button"
+        class="retours__pause"
+        [attr.aria-label]="enPause() ? 'Reprendre le défilement' : 'Mettre le défilement en pause'"
+        (click)="basculerPause()"
+      >
+        @if (enPause()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" />
+          </svg>
+        }
       </button>
     </div>
 

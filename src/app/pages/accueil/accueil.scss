@@ -56,9 +56,58 @@
     }
   }
 
+  @include sous($bp-mobile-large) {
+    &__visuel {
+      order: -1;
+
+      app-photo {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+
   &__entete {
     max-width: 60ch;
     margin-bottom: var(--space-12);
+  }
+}
+
+// Bloc Instagram : mise en avant du compte principal entre deux sections.
+.instagram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: clamp(var(--space-8), 5vw, var(--space-12));
+  border-radius: 2rem;
+  background: var(--color-abricot);
+  color: var(--color-encre);
+
+  @include sous($bp-mobile-large) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .eyebrow {
+    color: var(--color-encre);
+  }
+
+  &__texte {
+    max-width: 52ch;
+
+    > :where(* + *) {
+      margin-top: var(--space-4);
+    }
+  }
+
+  &__bouton {
+    flex: none;
+    border-color: var(--color-encre);
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
   }
 }
 

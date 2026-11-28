@@ -94,6 +94,27 @@
   &__bouton {
     display: none;
   }
+
+  &__instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-texte);
+    transition: color var(--duree-court) var(--ease-out);
+
+    svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    &:hover {
+      color: var(--color-sauge);
+    }
+  }
 }
 
 @include sous($bp-mobile-large) {
@@ -111,14 +132,16 @@
       border: 1.5px solid var(--color-texte);
       border-radius: 50%;
       background: transparent;
+      color: var(--color-texte);
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     &__trait {
       display: block;
       width: 18px;
       height: 1.5px;
-      background: currentColor;
+      background: var(--color-texte);
       transition: transform var(--duree-moyen) var(--ease-out);
     }
 
@@ -165,6 +188,17 @@
       font-family: var(--font-display);
       font-size: var(--text-xl);
       font-weight: 500;
+    }
+
+    &__instagram {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 500;
+
+      svg {
+        width: 26px;
+        height: 26px;
+      }
     }
   }
 }

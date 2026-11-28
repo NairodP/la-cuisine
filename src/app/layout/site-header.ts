@@ -1,6 +1,8 @@
 import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { SITE } from '../core/site.config';
+
 interface LienNavigation {
   libelle: string;
   chemin: string;
@@ -13,6 +15,7 @@ interface LienNavigation {
   styleUrl: './site-header.scss',
 })
 export class SiteHeader {
+  protected readonly site = SITE;
   protected readonly liens: readonly LienNavigation[] = [
     { libelle: 'Accueil', chemin: '/' },
     { libelle: 'Qui sommes-nous', chemin: '/qui-sommes-nous' },

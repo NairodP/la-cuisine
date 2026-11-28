@@ -39,7 +39,7 @@ describe('RetoursDefilants', () => {
     bouton.click();
     fixture.detectChanges();
     expect(zone.classList).toContain('retours__zone--pause');
-    expect(bouton.textContent).toContain('Reprendre');
+    expect(bouton.getAttribute('aria-label')).toBe('Reprendre le défilement');
 
     bouton.click();
     fixture.detectChanges();
