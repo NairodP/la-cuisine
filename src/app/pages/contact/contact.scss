@@ -7,8 +7,8 @@
 }
 
 .canal {
-  padding: var(--space-6);
-  border-left: 3px solid var(--color-abricot);
+  padding: var(--space-6) var(--space-8);
+  border-radius: 1.25rem;
   background: var(--color-papier);
 
   &__titre {
